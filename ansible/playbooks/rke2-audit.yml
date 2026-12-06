@@ -1,0 +1,112 @@
+---
+- name: Enable API server audit logging on hand-configured RKE2 servers
+  hosts: rke2_audit_targets
+  serial: 1
+  any_errors_fatal: true
+  become: true
+  gather_facts: false
+
+  vars:
+    rke2_config: /etc/rancher/rke2/config.yaml
+    rke2_kubectl: >-
+      /var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml
+    audit_log_path: /var/lib/rancher/rke2/server/logs/audit.log
+
+  pre_tasks:
+    - name: Refuse to run without a single-cluster limit
+      ansible.builtin.assert:
+        that:
+          - ansible_limit is defined
+          - ansible_limit in ['staging', 'production', 'internal']
+        fail_msg: >-
+          Run one cluster at a time: --limit staging, --limit production or
+          --limit internal.
+      run_once: true
+
+    - name: Require every control-plane node to be Ready before touching this one
+      ansible.builtin.shell: >-
+        {{ rke2_kubectl }} get nodes -l node-role.kubernetes.io/control-plane
+        -o jsonpath='{range .items[*]}{.status.conditions[?(@.type=="Ready")].status}{"\n"}{end}'
+      register: cp_ready
+      changed_when: false
+      check_mode: false
+      failed_when: >-
+        cp_ready.rc != 0 or cp_ready.stdout_lines | length == 0
+        or cp_ready.stdout_lines | reject('equalto', 'True') | list | length > 0
+
+  tasks:
+    - name: Install the API server audit policy
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../files/audit-policy.yaml"
+        dest: /etc/rancher/rke2/audit-policy.yaml
+        owner: root
+        group: root
+        mode: "0600"
+      register: audit_policy
+
+    - name: Refuse to add a second kube-apiserver-arg key
+      ansible.builtin.shell: >-
+        grep -E '^kube-apiserver-arg:' {{ rke2_config }}
+        | grep -v 'audit-log-path=' || true
+      register: existing_args
+      changed_when: false
+      check_mode: false
+      failed_when: existing_args.stdout | length > 0
+
+    - name: Add the audit settings to the RKE2 config
+      ansible.builtin.blockinfile:
+        path: "{{ rke2_config }}"
+        marker: "# {mark} audit logging (fluxcd_core/ansible/playbooks/rke2-audit.yml)"
+        backup: true
+        block: |
+          audit-policy-file: /etc/rancher/rke2/audit-policy.yaml
+          kube-apiserver-arg: [audit-log-path={{ audit_log_path }}, audit-log-maxage=30, audit-log-maxbackup=10, audit-log-maxsize=100]
+      register: audit_config
+
+    - name: Restart rke2-server to load the audit settings
+      ansible.builtin.systemd_service:
+        name: rke2-server
+        state: restarted
+      when: audit_policy.changed or audit_config.changed
+
+    - name: Wait for the local API server to be ready
+      ansible.builtin.command: "{{ rke2_kubectl }} get --raw /readyz"
+      register: readyz
+      when: not ansible_check_mode
+      changed_when: false
+      retries: 60
+      delay: 5
+      until: readyz.rc == 0 and readyz.stdout == 'ok'
+
+    - name: Wait for this node to be Ready
+      ansible.builtin.command: >-
+        {{ rke2_kubectl }} get node {{ k8s_node_name }}
+        -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}'
+      register: node_ready
+      when: not ansible_check_mode
+      changed_when: false
+      retries: 60
+      delay: 5
+      until: node_ready.stdout == 'True'
+
+    - name: Confirm the running API server has the audit flags
+      ansible.builtin.command: >-
+        {{ rke2_kubectl }} -n kube-system get pod kube-apiserver-{{ k8s_node_name }}
+        -o jsonpath='{.spec.containers[0].args}'
+      register: apiserver_args
+      when: not ansible_check_mode
+      changed_when: false
+      retries: 24
+      delay: 5
+      until: >-
+        '--audit-policy-file=/etc/rancher/rke2/audit-policy.yaml' in apiserver_args.stdout
+        and ('--audit-log-path=' ~ audit_log_path) in apiserver_args.stdout
+
+    - name: Confirm the audit log is being written
+      ansible.builtin.stat:
+        path: "{{ audit_log_path }}"
+      register: audit_log
+      when: not ansible_check_mode
+      retries: 12
+      delay: 5
+      until: audit_log.stat.exists and audit_log.stat.size > 0

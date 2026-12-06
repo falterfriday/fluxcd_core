@@ -20,6 +20,24 @@
         update_cache: true
         cache_valid_time: 3600
 
+    - name: Create the RKE2 config directory
+      ansible.builtin.file:
+        path: /etc/rancher/rke2
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+      when: inventory_hostname in groups[rke2_servers_group_name]
+
+    - name: Install the API server audit policy
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../files/audit-policy.yaml"
+        dest: /etc/rancher/rke2/audit-policy.yaml
+        owner: root
+        group: root
+        mode: "0600"
+      when: inventory_hostname in groups[rke2_servers_group_name]
+
     - name: Gather service facts
       ansible.builtin.service_facts:
 
