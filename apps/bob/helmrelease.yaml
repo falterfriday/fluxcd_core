@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: bob
-      version: "0.1.0"
+      version: "0.1.1"
       sourceRef:
         kind: HelmRepository
         name: stp-labs
@@ -23,6 +23,6 @@ spec:
       retries: 3
   values:
     image:
-      tag: "0.1.0"
-      digest: "sha256:cb8e9c59a16642a3be20d9ab545751961748a2e408d526acd4b3947259e1080f"
+      tag: "0.1.1"
+      digest: "sha256:e0ac33994c7c51e4737ac0f0b6d16130e3f2bf59caafe4b9e7c5b8fbba7c1853"
     localCluster: core
