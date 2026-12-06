@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: alertmanager-bob
+    namespace: monitoring
+type: Opaque
+stringData:
+    token: ENC[AES256_GCM,data:X9KJ5XKjg1ABWMHMY9W8iuDwULHWG0N5iSzU1xqEAt1+XLKoxcqZzX4bCBJSqWyH,iv:wlG4ZlCuElGJoJP2ptUEIK2n+GG1/TSG8M9xIm8kFs0=,tag:g0DkEWRu8agfS72aee7xmw==,type:str]
+sops:
+    age:
+        - recipient: age15w65euzcyg3c3zltzd3t97tlqrq2d9c0ufltvjrwuh0geelgacwqkd7cxf
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBzYkM5LzlIZEJOem5JQUxJ
+            bTlWMTNET3NmdzJwQTVQL1ZmYkJKS1dBQWdzCnVkdjRtbEJQOThkNTVxbWFJWXAx
+            dk1ZM2xYc2gxYjVwcmRSRU1DVjVrbHMKLS0tIG1TNzIxbWlQeHBDM2xDYUtGZ3BZ
+            MmdHQnhLc0VDSHpCcEtqRGhWYjFwL0EKtrX2nuzHcVF8SmLKz2S2Jq6caG/Gb/cY
+            JOxIjgPqTu+HjfWEaEYc018bqJc3Lzp2EaOvll2ZR9R6Q8W/OdnSnw==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-06T17:23:14Z"
+    mac: ENC[AES256_GCM,data:0NiAvSrfvSPhn23RJZnf9TvuEj7ySHcrTU0dKHBssh47oWttpxgSoWSyS0Dsm0gydoDjTqPdMRWRFJfE1SojFghjjx7W+AWg83CpMu3pDLrsVqtXJZMs2O4fRS2KBe4afKyds+fSXbExdH1MMygOLtzRaKa+e+8I60NxRp9Nft8=,iv:m8iszEY3YTxaVbk51ef7B1fY8DpUThqtWV1VAaVs6jQ=,tag:hqkeQ56jPQ6PPFnqguIDOg==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.12.1

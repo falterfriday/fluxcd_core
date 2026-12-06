@@ -12,4 +12,5 @@ resources:
   - metallb.yaml
   - prometheus-community.yaml
   - rook-release.yaml
+  - stp-labs.yaml
   - victoriametrics.yaml

@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: bob-slack
+    namespace: bob
+type: Opaque
+stringData:
+    webhook_url: ENC[AES256_GCM,data:fXNARaaIW5NE3bXzSbkkR16gL2vTjJH1S/QDcOsVexFu8l37fYZGG0feUOY8Bj40jpxlI0abMWr84iPheJOJLKrsywefcM2BaVP4a9CK0FtS,iv:O8cZWBHVXc40SILWmlpxxfqF8X7jrWksWYdzuz35fwU=,tag:/PSkmgZC31cauAw4Kc57Ag==,type:str]
+sops:
+    age:
+        - recipient: age15w65euzcyg3c3zltzd3t97tlqrq2d9c0ufltvjrwuh0geelgacwqkd7cxf
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA2YXlIazIyNFhRdXVJRlVY
+            L1lDUkJBeE5PdVY1T3F0SlhHM2Rxb0dIRG1VCjZ0UGgzMTZYTGFtRUx6WFBVVSt1
+            eGVTcDRjL0hvWTJmVkFhcDA2MGd4K1UKLS0tIGtPcTFlV1QxMnhtTnFTeVBFUkJQ
+            dFlTWUtKelNNMUVIdG5OWVA3RkU3SlUKNp6YCLgpg4ibkjz3T39VMdlfCw//HbGs
+            0auJ9fSKUAQpW1UKCSxPMx8dCLMqGHgHGbGpPwF0sjWhgW6ZoLc5dA==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-06T17:23:13Z"
+    mac: ENC[AES256_GCM,data://VSLhI7RSlEaNu3Vztm0q0l6oj926Lcb8j58H+12GAH71Ple2BJ8OuhTCJ/zVMCfZfRliAYorj2Axor+f55K8ldbWOXUtwyb9KvSUD2uuh/iQKRqMceS3S4MSoZunwklA0Q93mCjc+LF9GMzCyet9BvuKxS/w9SsSYSX67p8c0=,iv:MNnsQFJ4Rzqr6LGd6TXgEQ5hOfPp7IkrciRQxM7WuLM=,tag:bCHMvDiqozHL+YQNtLA88Q==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.12.1

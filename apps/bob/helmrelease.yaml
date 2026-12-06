@@ -1,0 +1,28 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: bob
+  namespace: bob
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: bob
+      version: "0.1.0"
+      sourceRef:
+        kind: HelmRepository
+        name: stp-labs
+        namespace: flux-system
+      interval: 12h
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    image:
+      tag: "0.1.0"
+      digest: "sha256:cb8e9c59a16642a3be20d9ab545751961748a2e408d526acd4b3947259e1080f"
+    localCluster: core
