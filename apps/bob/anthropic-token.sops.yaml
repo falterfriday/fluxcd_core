@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: bob-anthropic
+    namespace: bob
+type: Opaque
+stringData:
+    token: ENC[AES256_GCM,data:jdfvP+VTIByf2kBlNtrXhE1d1u00NiVYtyTpnG/mgRVt+rFwAE5xfLAWx6wiIQUFxzBVgKBs0xh9S6KHDXHY2nIfp98yEi/biuqpFIs69vNyYZzmydm1cF0S4NzSXPyqNlTVdtENDxvhIbcp,iv:CzmTIGPoC+J/3hgnDk1D+8cQNbfDDhNJwcsBWeb6mXU=,tag:Ow2TWwc3j9u0oH14nuQfAQ==,type:str]
+sops:
+    age:
+        - recipient: age15w65euzcyg3c3zltzd3t97tlqrq2d9c0ufltvjrwuh0geelgacwqkd7cxf
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMcGNiTmNYSWlsWU9JdU5s
+            a3kzcDUzYzc0QWdmVDQzSkFnYVlaSkMxZ3gwCkRTS0hWQkF4UjhzVlZBRkxTUVda
+            bUdoQzRlNGFSNFNEM3JrWXV2Q0FJSkEKLS0tIHJOcFNERWtzY1Y5eGsrUFJqM3Ar
+            V1F1blBtb3N0SmtiRGZ4cGlCOVRySVEKqkspaY1V3vbPMkXLQQaD2G//3cgkbzt6
+            PKvbJPbAKr+DglNeHBGlxi+86opAwimIZVDuFBlqUlO39ceaVs7sCQ==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-06T17:23:13Z"
+    mac: ENC[AES256_GCM,data:vrnnjh2sSK8oeGYmudVHZYo2d5iVaHcUsbIEhd/38FSILgd7NUmOfyXiyUQwIFcgQn+FM4D9xzZJguRkusR/BnR9O6H3rgqincWuA0iNobbc+/AZHzq+u9hHbztCYnz9XJPmWj2hEd1q744kdfWSOans98GTj+gTAmKo1qyyz6g=,iv:59RFJ+Z9XCRjcg0coKyP3GBS30V2AmT6358d+8Pq1yE=,tag:X9pV+/mgcNHdm0q50WVuwA==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.12.1
