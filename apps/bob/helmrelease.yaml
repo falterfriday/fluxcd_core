@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: bob
-      version: "0.2.1"
+      version: "0.3.1"
       sourceRef:
         kind: HelmRepository
         name: stp-labs
@@ -23,10 +23,16 @@ spec:
       retries: 3
   values:
     image:
-      tag: "0.2.0"
-      digest: "sha256:6b1086b142f9ad3dc40899d4409854e7fa8a4c359225883acf4162c511b9a409"
+      tag: "0.3.1"
+      digest: "sha256:8da39dd045f5821132fb4a97bf664a5db7f099e260a967bcc2a521c9bd01a8b5"
     localCluster: core
     slack:
       advisoryChannel: C0BVDDYNU83
       approvers:
         - U031RV3380Z
+    executor:
+      enabled: true
+      dryRun: true
+      operations:
+        staging: [rollout-restart, delete-pod, delete-job, flux-reconcile, flux-suspend, flux-resume, cordon, uncordon]
+        internal: [rollout-restart, delete-pod, delete-job, flux-reconcile, flux-suspend, flux-resume, cordon, uncordon]

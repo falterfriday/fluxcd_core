@@ -7,5 +7,6 @@ resources:
   - anthropic-token.sops.yaml
   - slack.sops.yaml
   - kubeconfigs.sops.yaml
+  - minters.sops.yaml
   - webhook-token.sops.yaml
   - helmrelease.yaml
