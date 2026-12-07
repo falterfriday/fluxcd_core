@@ -19,5 +19,6 @@ configMapGenerator:
       - blueprints/branding.yaml
       - blueprints/oidc-scope-mappings.yaml
       - blueprints/oidc-opencloud-staging.yaml
+      - blueprints/oidc-opencloud.yaml
     options:
       disableNameSuffixHash: true
