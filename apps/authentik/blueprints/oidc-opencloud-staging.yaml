@@ -1,0 +1,77 @@
+version: 1
+metadata:
+  name: core - oidc opencloud-staging
+entries:
+  - model: authentik_providers_oauth2.scopemapping
+    id: opencloud-roles
+    identifiers:
+      name: "stplabs: OpenCloud roles"
+    attrs:
+      scope_name: profile
+      description: OpenCloud role
+      expression: |
+        roles = []
+        if ak_is_group_member(request.user, name="platform-admins"):
+            roles.append("opencloudAdmin")
+        if ak_is_group_member(request.user, name="platform-users"):
+            roles.append("opencloudUser")
+        return {"roles": roles}
+
+  - model: authentik_providers_oauth2.oauth2provider
+    id: provider
+    identifiers:
+      name: opencloud-staging
+    attrs:
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      client_type: public
+      client_id: opencloud-staging
+      signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+      sub_mode: hashed_user_id
+      include_claims_in_id_token: true
+      refresh_token_validity: days=30
+      redirect_uris:
+        - matching_mode: strict
+          url: https://opencloud.staging.stplabs.io/oidc-callback.html
+        - matching_mode: strict
+          url: https://opencloud.staging.stplabs.io/oidc-silent-redirect.html
+        - matching_mode: strict
+          url: https://opencloud.staging.stplabs.io/
+        - matching_mode: strict
+          url: oc://android.opencloud.eu
+        - matching_mode: strict
+          url: oc://ios.opencloud.eu
+        - matching_mode: regex
+          url: 'http://127\.0\.0\.1(:[0-9]+)?(/.*)?'
+        - matching_mode: regex
+          url: 'http://localhost(:[0-9]+)?(/.*)?'
+      property_mappings:
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+        - !Find [authentik_providers_oauth2.scopemapping, [name, "stplabs: OpenID 'email' (verified)"]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-offline_access]]
+        - !KeyOf opencloud-roles
+
+  - model: authentik_core.application
+    id: app
+    identifiers:
+      slug: opencloud-staging
+    attrs:
+      name: OpenCloud (staging)
+      provider: !KeyOf provider
+      meta_launch_url: https://opencloud.staging.stplabs.io/
+      policy_engine_mode: any
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app
+      group: !Find [authentik_core.group, [name, platform-users]]
+    attrs:
+      order: 0
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app
+      group: !Find [authentik_core.group, [name, platform-admins]]
+    attrs:
+      order: 1
