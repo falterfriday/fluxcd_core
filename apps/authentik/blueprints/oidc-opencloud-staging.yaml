@@ -2,6 +2,12 @@ version: 1
 metadata:
   name: core - oidc opencloud-staging
 entries:
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: core - oidc scope mappings
+      required: true
+
   - model: authentik_providers_oauth2.scopemapping
     id: opencloud-roles
     identifiers:
@@ -26,6 +32,9 @@ entries:
       invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       client_type: public
       client_id: opencloud-staging
+      grant_types:
+        - authorization_code
+        - refresh_token
       signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
       sub_mode: hashed_user_id
       include_claims_in_id_token: true
