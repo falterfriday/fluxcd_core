@@ -32,7 +32,7 @@ spec:
         - U031RV3380Z
     executor:
       enabled: true
-      dryRun: true
+      dryRun: false
       operations:
         staging: [rollout-restart, delete-pod, delete-job, flux-reconcile, flux-suspend, flux-resume, cordon, uncordon]
         internal: [rollout-restart, delete-pod, delete-job, flux-reconcile, flux-suspend, flux-resume, cordon, uncordon]
