@@ -16,6 +16,7 @@ entries:
       title: Reset your password
       designation: recovery
       authentication: require_unauthenticated
+      layout: sidebar_right
   - identifiers:
       name: default-recovery-field-password
     id: prompt-field-password

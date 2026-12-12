@@ -90,6 +90,14 @@ spec:
           memory: 768Mi
         limits:
           memory: 1536Mi
+      volumes:
+        - name: branding-assets
+          configMap:
+            name: authentik-branding-assets
+      volumeMounts:
+        - name: branding-assets
+          mountPath: /web/dist/assets/images/stp
+          readOnly: true
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname

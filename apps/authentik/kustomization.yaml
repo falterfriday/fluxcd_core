@@ -22,3 +22,9 @@ configMapGenerator:
       - blueprints/oidc-opencloud.yaml
     options:
       disableNameSuffixHash: true
+  - name: authentik-branding-assets
+    namespace: authentik
+    files:
+      - branding/split-bg.v1.svg
+    options:
+      disableNameSuffixHash: true

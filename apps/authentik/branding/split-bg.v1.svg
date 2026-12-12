@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#062a2f"/>
+      <stop offset="0.55" stop-color="#0b3b44"/>
+      <stop offset="1" stop-color="#0f5a56"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <g fill="none" stroke="#99f6e4" stroke-opacity="0.16" stroke-width="1.2" transform="translate(1100 320) rotate(-18)">
+    <ellipse rx="90" ry="55"/>
+    <ellipse rx="160" ry="100"/>
+    <ellipse rx="240" ry="150"/>
+    <ellipse rx="330" ry="210"/>
+    <ellipse rx="430" ry="275"/>
+    <ellipse rx="540" ry="345"/>
+    <ellipse rx="660" ry="420"/>
+    <ellipse rx="790" ry="500"/>
+  </g>
+  <g fill="none" stroke="#99f6e4" stroke-opacity="0.10" stroke-width="1" transform="translate(260 860) rotate(12)">
+    <ellipse rx="120" ry="70"/>
+    <ellipse rx="220" ry="130"/>
+    <ellipse rx="330" ry="195"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#ecfeff">
+    <text x="96" y="140" font-size="22" font-weight="600" letter-spacing="0.5">STP Labs</text>
+    <text x="96" y="760" font-size="56" font-weight="600" letter-spacing="-1">One account for</text>
+    <text x="96" y="828" font-size="56" font-weight="600" letter-spacing="-1">every platform service.</text>
+  </g>
+</svg>
