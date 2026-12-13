@@ -48,7 +48,8 @@ spec:
         enabled: true
       image:
         repository: boky/postfix-exporter
-        tag: "latest@sha256:0a46a0c599b564f34ffc650f2cb3c108a867c1bb0b18a496d12d2d5cdcbaf6af"
+        # Must match the chart: 5.2.x runs /postfix_exporter (older images only ship /bin/postfix_exporter).
+        tag: "5.2.1@sha256:46b1dc712e9390dbaf07afc09b95c851430caf7268db26f3e654acfb69323a43"
       logrotate:
         enabled: true
         logrotate.conf: |
