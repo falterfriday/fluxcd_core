@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: mail
-      version: "v5.1.0"
+      version: "5.2.1"
       sourceRef:
         kind: HelmRepository
         name: bokysan
@@ -34,7 +34,8 @@ spec:
       enabled: true
       storageClass: ceph-block
       size: 1Gi
-      accessMode: ReadWriteOnce
+      accessModes:
+        - ReadWriteOnce
     resources:
       requests:
         cpu: 50m
