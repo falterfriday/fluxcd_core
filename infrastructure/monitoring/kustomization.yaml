@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
   - alertmanager-slack.sops.yaml
   - bob-webhook-token.sops.yaml
-  - claude-bridge-webhook-token.sops.yaml
   - alloy.yaml
   - grafana-admin.sops.yaml
   - grafana-oidc.sops.yaml

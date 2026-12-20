@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
   - authentik
   - bob
-  - claude-bridge
   - forgejo
   - forgejo-runner
   - litellm
