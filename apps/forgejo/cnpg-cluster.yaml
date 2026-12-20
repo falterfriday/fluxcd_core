@@ -7,6 +7,7 @@ metadata:
 spec:
   instances: 2
   primaryUpdateStrategy: unsupervised
+  primaryUpdateMethod: switchover
   storage:
     storageClass: ceph-block
     size: 8Gi
