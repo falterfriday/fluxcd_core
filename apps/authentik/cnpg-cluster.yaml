@@ -29,24 +29,14 @@ spec:
     topologyKey: kubernetes.io/hostname
     podAntiAffinityType: required
   backup:
-    retentionPolicy: "30d"
     target: prefer-standby
-    barmanObjectStore:
-      destinationPath: s3://cnpg-authentik/core/authentik/cnpg
-      endpointURL: https://rustfs.core.stplabs.io
-      serverName: authentik-db
-      s3Credentials:
-        accessKeyId:
-          name: authentik-db-backup-s3-creds
-          key: ACCESS_KEY_ID
-        secretAccessKey:
-          name: authentik-db-backup-s3-creds
-          key: ACCESS_SECRET_KEY
-      data:
-        compression: bzip2
-        jobs: 2
-      wal:
-        compression: bzip2
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: authentik-db-backups
+        # Same serverName as the former in-tree config, so WAL/base backups continue in place.
+        serverName: authentik-db
   monitoring:
     enablePodMonitor: true
   resources:
@@ -65,7 +55,40 @@ metadata:
 spec:
   cluster:
     name: authentik-db
-  method: barmanObjectStore
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
   backupOwnerReference: self
   schedule: "0 0 1 * * *"
   suspend: false
+
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: authentik-db-backups
+  namespace: authentik
+spec:
+  retentionPolicy: "30d"
+  configuration:
+    destinationPath: s3://cnpg-authentik/core/authentik/cnpg
+    endpointURL: https://rustfs.core.stplabs.io
+    s3Credentials:
+      accessKeyId:
+        name: authentik-db-backup-s3-creds
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: authentik-db-backup-s3-creds
+        key: ACCESS_SECRET_KEY
+    data:
+      compression: bzip2
+      jobs: 2
+    wal:
+      compression: bzip2
+  instanceSidecarConfiguration:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
